@@ -2,6 +2,7 @@
 
 Name: Kaveri
 USN: 1BM24AI198
+Department: AIML
 College: BMS College of Engineering
 
 ## Programs
