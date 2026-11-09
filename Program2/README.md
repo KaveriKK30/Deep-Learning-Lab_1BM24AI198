@@ -19,26 +19,17 @@ gradcam.png: Grad-CAM explanations
 summary.json: final numbers
 Results
 (Fill this in after running, from the printed summary table.)
-Model
-Test accuracy
-Time (s)
-Plain + BN + Aug
+Model                                  Test acc  Best  Time(s)
+Plain + BN + Aug                        0.624   0.624    588.1
+Residual + BN + Aug                     0.641   0.641    627.7
+Plain, no BN + Aug                      0.118   0.118   1713.0
+Residual + BN, no Aug                   0.602   0.617    638.8
+MobileNetV2 - Frozen features           0.820   0.820    266.3
+MobileNetV2 - Partial fine-tuning       0.844   0.853    269.4
 
 
-Residual + BN + Aug
-
-
-Plain, no BN + Aug
-
-
-Residual + BN, no Aug
-
-
-MobileNetV2 frozen
-
-
-MobileNetV2 partial fine-tuning
-
-
-Observations
-(Write 3 to 4 lines: which was better, and why.)
+Observations:
+*The residual CNN did better than the plain CNN because skip connections help gradients flow.
+*Without BatchNorm, the plain network did not train and stayed at about 10% accuracy.
+*Partial fine-tuning did better than frozen features, but took longer.
+*Grad-CAM shows the fine-tuned model focuses more on the object.
